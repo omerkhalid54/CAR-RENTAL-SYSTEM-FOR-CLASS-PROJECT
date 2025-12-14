@@ -1,0 +1,136 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int type, company, car, days;
+    char driver;
+    int price = 0, driverCost = 0;
+
+    // MAIN DATA
+    string luxCars[7][5] = {
+        {"Phantom","Ghost","Wraith","Dawn"},
+        {"812 GTS","296 GTB","296 GTS","SF90"},
+        {"AMG GT","AMG ONE","AMG SL"},
+        {"A3","A4","A5"},
+        {"M3","M4","i4"},
+        {"911","Boxster","Cayman"},
+        {"Aventador","Huracan","Huracan EVO"}
+    };
+    int luxPrice[7][5] = {
+        {1500,1200,1100,1300},
+        {1795,1661,1774,2795},
+        {450,3000,500},
+        {150,170,180},
+        {150,160,275},
+        {350,300,300},
+        {2500,2000,2100}
+    };
+
+    string suvCars[5][5] = {
+        {"Cullinan","Cullinan BB"},
+        {"Q7","Q8","RS Q8"},
+        {"XM","iX","X1"},
+        {"GLS 450","GLE 53","GLE 63"},
+        {"Urus S","Urus P"}
+    };
+    int suvPrice[5][5] = {
+        {1500,1800},
+        {120,130,150},
+        {150,140,120},
+        {350,450,500},
+        {250,270}
+    };
+
+    // TYPES OF CARS
+    cout << "1. Luxury\n0. SUV\nChoose type: ";
+    cin >> type;
+
+    while (type != 0 && type != 1) {
+        cout << "Invalid! Enter 1 or 0: ";
+        cin >> type;
+    }
+
+    //COMPANY SELECTION
+    if (type == 1) {
+        cout << "\nLuxury Companies:\n"
+            << "1. Rolls Royce\n2. Ferrari\n3. Mercedes\n4. Audi\n5. BMW\n6. Porsche\n7. Lamborghini\n";
+        cout << "Choose company: ";
+        cin >> company;
+    }
+    else {
+        cout << "\nSUV Companies:\n"
+            << "1. Rolls Royce\n2. Audi\n3. BMW\n4. Mercedes\n5. Lamborghini\n";
+        cout << "Choose company: ";
+        cin >> company;
+    }
+
+    company--;
+    if (company < 0) return 0;
+
+    // SHOWING CARS
+    cout << "\nAvailable Cars:\n";
+
+    switch (type) {
+    case 1:  // Luxury
+        for (int i = 0; i < 5; i++) {
+            if (luxCars[company][i] == "") break;
+            cout << i + 1 << ". " << luxCars[company][i]
+                << " ($" << luxPrice[company][i] << ")\n";
+        }
+        break;
+
+    case 0:  // SUV
+        for (int i = 0; i < 5; i++) {
+            if (suvCars[company][i] == "") break;
+            cout << i + 1 << ". " << suvCars[company][i]
+                << " ($" << suvPrice[company][i] << ")\n";
+        }
+        break;
+    }
+
+    //SELECT CAR
+    cout << "Choose car: ";
+    cin >> car;
+    car--;
+
+    //SELECT NUMBER OF DAYS
+    cout << "Enter number of days: ";
+    cin >> days;
+
+	// DRIVER OPTION
+    cout << "Do you want a driver? (Y/N): ";
+    cin >> driver;
+
+    switch (driver) {
+    case 'Y':
+    case 'y':
+        driverCost = (type == 1 ? 60 : 40);
+        break;
+    default:
+        driverCost = 0;
+    }
+
+    //PRICE CALCULATION
+    switch (type) {
+    case 1: price = luxPrice[company][car]; break;
+    case 0: price = suvPrice[company][car]; break;
+    }
+
+    int total = price * days + driverCost * days;
+
+    //TOTAL COST
+    cout << "\n----- FINAL BILL -----\n";
+
+    cout << "Car: ";
+    switch (type) {
+    case 1: cout << luxCars[company][car] << endl; break;
+    case 0: cout << suvCars[company][car] << endl; break;
+    }
+
+    cout << "Price/day: $" << price << endl;
+    cout << "Driver/day: $" << driverCost << endl;
+    cout << "Total Payable: $" << total << endl;
+
+    return 0;
+}
